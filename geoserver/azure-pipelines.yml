@@ -43,7 +43,21 @@ stages:
     displayName: Build
     pool:
       vmImage: ubuntu-latest
-    steps:        
+    steps:     
+
+    - task: Docker@2
+      displayName: Build Geoserver 2.28 Image (for local use).
+      inputs:
+        command: buildAndPush
+        dockerfile: '$(Build.SourcesDirectory)/geoserver/geoserver_2_28/Dockerfile'
+        tags: | 
+              geoserver2_28_latest
+              geoserver2_28_base_$(tagDate)              
+        containerRegistry: DockerGitHub
+        repository: ghcr.io/dbca-wa/docker-apps-dev
+    - script: |
+        docker system prune -af
+      displayName: 'Cleanup Docker space'          
     - task: Docker@2
       displayName: Build Geoserver 2.27 Image (for local use).
       inputs:
