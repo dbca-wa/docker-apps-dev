@@ -4,7 +4,7 @@ LABEL maintainer="asi@dbca.wa.gov.au"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Australia/Perth
-ENV NODE_VERSION=26.13.1
+ENV NODE_VERSION=26.14.0
 
 # Update base system and install Node.js
 RUN apt-get update && apt-get upgrade -y \
