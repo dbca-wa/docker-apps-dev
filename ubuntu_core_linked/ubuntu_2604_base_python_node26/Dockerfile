@@ -27,6 +27,7 @@ RUN set -e; \
     NPM_DIR="/usr/local/lib/node_modules/npm"; \
     for pkg in \
     "brace-expansion@5.0.12" \
+    "tar@8.1.5" \
     "undici@6.29.1" \
     "ip-address@latest" \
     "postcss-selector-parser@latest" \
