@@ -28,7 +28,6 @@ RUN set -e; \
     for pkg in \
     "brace-expansion@5.0.12" \
     "undici@6.29.1" \
-    "tar@8.0.5" \
     "ip-address@latest" \
     "postcss-selector-parser@latest" \
     "http-cache-semantics@latest"; do \
