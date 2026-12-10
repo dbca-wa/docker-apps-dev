@@ -20,8 +20,8 @@ RUN apt-get upgrade -y
 
 # Install nodejs
 RUN update-ca-certificates
-RUN cd /tmp/ ; wget https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz
-RUN cd /tmp/ ; tar -xf node-v24.22.2-linux-x64.tar.xz --directory /usr/local --strip-components 1
+RUN cd /tmp/ ; wget https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
+RUN cd /tmp/ ; tar -xf node-v24.24.0-linux-x64.tar.xz --directory /usr/local --strip-components 1
 RUN node -v
 RUN npm -v
 RUN npm install -g npm@latest
