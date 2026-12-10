@@ -4,7 +4,7 @@ LABEL maintainer="asi@dbca.wa.gov.au"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Australia/Perth
-ENV NODE_VERSION=26.14.0
+ENV NODE_VERSION=26.15.0
 
 # Update base system and install Node.js
 RUN apt-get update && apt-get upgrade -y \
@@ -27,7 +27,6 @@ RUN set -e; \
     NPM_DIR="/usr/local/lib/node_modules/npm"; \
     for pkg in \
     "brace-expansion@5.0.12" \
-    "tar@8.1.5" \
     "undici@6.29.1" \
     "ip-address@latest" \
     "postcss-selector-parser@latest" \
