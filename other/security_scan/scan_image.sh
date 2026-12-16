@@ -13,20 +13,8 @@ ssconvert -I Gnumeric_stf:stf_assistant -O "separator=\t" /tmp/scans/vulnerabili
 echo "Grype Scanning Image $DOCKER_IMAGE Completed"
 
 echo "Git secrets scanning Image $DOCKER_IMAGE Started"
-mkdir /tmp/image-export/
-mkdir /tmp/unpacked-fs/
-skopeo copy docker://$DOCKER_IMAGE dir:/tmp/image-export/
-cp /tmp/image-export/*.json /tmp/unpacked-fs/
-
-# Extract all layer tarballs (handles both gzip-compressed and uncompressed tar layers)
-for layer in /tmp/image-export/*; do
-  name=$(basename "$layer")
-  mkdir -p "/tmp/unpacked-fs/$name"
-  tar --no-same-permissions --no-same-owner -xf "$layer" -C "/tmp/unpacked-fs/$name" 2>/dev/null
-  rmdir "/tmp/unpacked-fs/$name" 2>/dev/null || true
-done
-
-
-gitleaks dir /tmp/unpacked-fs/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json
+crane export $DOCKER_IMAGE - | tar -xf - -C /tmp/image-export/
+rm -rf /tmp/image-export/usr/
+gitleaks dir /tmp/image-export/-v --report-format json --report-path /tmp/scans/gitleaks-report.json
 
 echo "Git secrets scanning Image $DOCKER_IMAGE Completed"
