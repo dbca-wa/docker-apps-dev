@@ -22,4 +22,7 @@ RUN wget -qO- https://get.anchore.io/syft | sh -s -- -b /usr/local/bin
 RUN wget -qO- https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
 RUN curl -o /usr/local/bin/umoci -fsSL  https://github.com/opencontainers/umoci/releases/download/v0.6.0/umoci.linux.amd64
 RUN chmod 755 /usr/local/bin/umoci 
+
+RUN cd /tmp/ ; GITLEAKS_VERSION=$(curl -s "https://api.github.com/repos/gitleaks/gitleaks/releases/latest" | grep -Po '"tag_name": "v\K[0-9.]+') ; wget -qO gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" ; tar xf gitleaks.tar.gz -C /usr/local/bin gitleaks ; rm gitleaks.tar.gz ; gitleaks version
+
 USER oim
