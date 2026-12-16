@@ -15,7 +15,7 @@ echo "Grype Scanning Image $DOCKER_IMAGE Completed"
 echo "Git secrets scanning Image $DOCKER_IMAGE Started"
 mkdir /tmp/image-export/
 mkdir /tmp/unpacked-fs/
-skopeo copy $DOCKER_IMAGE dir:/tmp/image-export/
+skopeo copy docker://$DOCKER_IMAGE dir:/tmp/image-export/
 cp /tmp/image-export/*.json /tmp/unpacked-fs/
 
 # Extract all layer tarballs (handles both gzip-compressed and uncompressed tar layers)
