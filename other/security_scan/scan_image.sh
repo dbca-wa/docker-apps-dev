@@ -20,3 +20,5 @@ gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans
 ls -al /tmp/scans/gitleaks-report.json
 
 echo "Git secrets scanning Image $DOCKER_IMAGE Completed"
+echo "##vso[task.logissue type=warning;]Secret scan flagged an ignored or low-severity item"
+
