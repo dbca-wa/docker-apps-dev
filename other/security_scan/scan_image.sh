@@ -16,10 +16,17 @@ echo "Git secrets scanning Image $DOCKER_IMAGE Started"
 mkdir /tmp/image-export/
 crane export $DOCKER_IMAGE - | tar -xf - -C /tmp/image-export/
 rm -rf /tmp/image-export/usr/
-gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json
+gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json --exit-code 2 
+EXIT_CODE=$?
 ls -al /tmp/scans/gitleaks-report.json
 
+if [ $EXIT_CODE -eq 2 ]; then
+  echo "##vso[task.logissue type=warning;]Gitleaks flagged potential secrets. Review gitleaks-report.json."
+  echo "##vso[task.complete result=SucceededWithIssues;]Secret scan completed with warnings"
+  exit 0
+elif [ $EXIT_CODE -ne 0 ]; then
+  echo "##vso[task.logissue type=error;]Gitleaks failed to run (exit code $EXIT_CODE)."
+  exit $EXIT_CODE
+fi
+
 echo "Git secrets scanning Image $DOCKER_IMAGE Completed"
-echo "##vso[task.logissue type=warning;]Secret scan flagged an ignored or low-severity item"
-echo "##vso[task.complete result=SucceededWithIssues;]Completed with warnings"
-exit 0
