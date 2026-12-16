@@ -16,5 +16,6 @@ echo "Git secrets scanning Image $DOCKER_IMAGE Started"
 crane export $DOCKER_IMAGE - | tar -xf - -C /tmp/image-export/
 rm -rf /tmp/image-export/usr/
 gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json
+ls -al /tmp/scans/gitleaks-report.json
 
 echo "Git secrets scanning Image $DOCKER_IMAGE Completed"
