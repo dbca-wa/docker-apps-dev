@@ -22,4 +22,4 @@ ls -al /tmp/scans/gitleaks-report.json
 echo "Git secrets scanning Image $DOCKER_IMAGE Completed"
 echo "##vso[task.logissue type=warning;]Secret scan flagged an ignored or low-severity item"
 echo "##vso[task.complete result=SucceededWithIssues;]Completed with warnings"
-
+exit 0
