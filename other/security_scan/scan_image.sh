@@ -15,7 +15,12 @@ echo "Grype Scanning Image $DOCKER_IMAGE Completed"
 echo "Git secrets scanning Image $DOCKER_IMAGE Started"
 mkdir /tmp/image-export/
 crane export $DOCKER_IMAGE - | tar -xf - -C /tmp/image-export/
+
+# Start: Remove false positive locations
 rm -rf /tmp/image-export/usr/
+rm -rf /tmp/image-export/app/sri-manifest.json
+# End: Remove false positive locations
+
 gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json --exit-code 2 
 EXIT_CODE=$?
 ls -al /tmp/scans/gitleaks-report.json
