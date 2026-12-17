@@ -21,7 +21,7 @@ rm -rf /tmp/image-export/usr/
 rm -rf /tmp/image-export/app/sri-manifest.json
 # End: Remove false positive locations
 
-gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json --exit-code 2 --config /app/assets/gitleaks.toml
+gitleaks dir /tmp/image-export/ -v --report-format json --report-path /tmp/scans/gitleaks-report.json --exit-code 2 --config /app/assets/gitleaks-config.toml
 EXIT_CODE=$?
 ls -al /tmp/scans/gitleaks-report.json
 
