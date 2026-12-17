@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignore compiled frontend bundles and Django staticfiles across projects"
+paths = [
+  '''(^|/)node_modules(/|$)''',
+  '''(^|/)staticfiles[^/]*(/|$)''',
+  '''(^|/)static/[^/]+/assets/.*\.(js|css|map)$''',
+  '''(^|/)assets/.*-[a-zA-Z0-9_-]{8}\.(js|css|map)$'''
+]
